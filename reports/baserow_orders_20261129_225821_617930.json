@@ -1,0 +1,10 @@
+{
+  "source": "baserow_orders",
+  "checked_at": "2026-11-29T17:28:21.617930+00:00",
+  "input_records": 2,
+  "valid_records": 1,
+  "quarantined_records": 1,
+  "duplicate_records": 0,
+  "quality_status": "FAIL",
+  "freshness_status": "PASS"
+}

@@ -1,0 +1,13 @@
+﻿{
+  "source": "email_threads",
+  "primary_key": "thread_id",
+  "required": {
+    "thread_id": "string"
+  },
+  "rules": {
+    "allow_extra_fields": true
+  },
+  "freshness_field": null,
+  "freshness_max_days": 36500,
+  "note": "Initial structural contract. Extend required fields after inspecting the original 37-column CSV header."
+}

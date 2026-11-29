@@ -1,0 +1,17 @@
+﻿{
+  "baserow_orders": {
+    "table": "bronze.baserow_orders",
+    "quality_checks": ["required_fields", "types", "bounds", "allowed_status", "duplicate_order_id"],
+    "freshness": "order_date"
+  },
+  "coinbase_ticker": {
+    "table": "bronze.coinbase_ticker",
+    "quality_checks": ["required_fields", "numeric_price", "nonnegative_volume", "product_id", "duplicate_sequence_num"],
+    "freshness": "event_timestamp"
+  },
+  "email_threads": {
+    "table": "bronze.email_thread_details",
+    "quality_checks": ["required_thread_id", "duplicate_thread_id"],
+    "freshness": "pending_csv_schema_confirmation"
+  }
+}

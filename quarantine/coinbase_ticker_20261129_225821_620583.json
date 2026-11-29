@@ -1,0 +1,17 @@
+[
+  {
+    "source": "coinbase_ticker",
+    "record_number": 1,
+    "record": {
+      "product_id": "BTC-USD",
+      "event_timestamp": "2026-11-29T10:00:00Z",
+      "sequence_num": "1001",
+      "price": "-10",
+      "volume_24_h": "5"
+    },
+    "errors": [
+      "price below minimum 0"
+    ],
+    "quarantined_at": "2026-11-29T17:28:21.620583+00:00"
+  }
+]

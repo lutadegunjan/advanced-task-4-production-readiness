@@ -1,0 +1,21 @@
+﻿{
+  "source": "baserow_orders",
+  "primary_key": "order_id",
+  "required": {
+    "order_id": "string",
+    "customer_name": "string",
+    "product": "string",
+    "category": "string",
+    "quantity": "integer",
+    "unit_price": "number",
+    "order_status": "string",
+    "order_date": "date"
+  },
+  "rules": {
+    "quantity_min": 1,
+    "unit_price_min": 0,
+    "order_status_allowed": ["pending", "completed", "cancelled", "shipped", "processing"]
+  },
+  "freshness_field": "order_date",
+  "freshness_max_days": 30
+}

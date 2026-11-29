@@ -1,0 +1,21 @@
+[
+  {
+    "source": "baserow_orders",
+    "record_number": 2,
+    "record": {
+      "order_id": "ORD-002",
+      "customer_name": "",
+      "product": "Phone",
+      "category": "Electronics",
+      "quantity": -1,
+      "unit_price": 50,
+      "order_status": "completed",
+      "order_date": "2026-11-29"
+    },
+    "errors": [
+      "invalid string value: customer_name",
+      "quantity below minimum 1"
+    ],
+    "quarantined_at": "2026-11-29T17:28:21.617930+00:00"
+  }
+]

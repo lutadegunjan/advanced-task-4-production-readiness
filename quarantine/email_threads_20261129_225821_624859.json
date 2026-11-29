@@ -1,0 +1,13 @@
+[
+  {
+    "source": "email_threads",
+    "record_number": 1,
+    "record": {
+      "subject": "Missing ID"
+    },
+    "errors": [
+      "missing required field: thread_id"
+    ],
+    "quarantined_at": "2026-11-29T17:28:21.624859+00:00"
+  }
+]
