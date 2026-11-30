@@ -1,0 +1,94 @@
+﻿{
+  "checked_at": "2026-11-29T19:22:04.846020+00:00",
+  "overall_status": "FAIL",
+  "checks": [
+    {
+      "check": "email_threads.quality",
+      "status": "PASS",
+      "detail": "Quality status: PASS"
+    },
+    {
+      "check": "email_threads.freshness",
+      "status": "PASS",
+      "detail": "Freshness 15 minutes; allowed maximum 1440"
+    },
+    {
+      "check": "email_threads.bronze_to_silver",
+      "status": "PASS",
+      "detail": "Bronze=21684; Silver=21684"
+    },
+    {
+      "check": "email_threads.silver_to_gold",
+      "status": "PASS",
+      "detail": "Silver input=21684; Gold input=21684"
+    },
+    {
+      "check": "baserow_orders.quality",
+      "status": "PASS",
+      "detail": "Quality status: PASS"
+    },
+    {
+      "check": "baserow_orders.freshness",
+      "status": "FAIL",
+      "detail": "Freshness 1500 minutes; allowed maximum 1440"
+    },
+    {
+      "check": "baserow_orders.bronze_to_silver",
+      "status": "PASS",
+      "detail": "Bronze=200; Silver=200"
+    },
+    {
+      "check": "baserow_orders.silver_to_gold",
+      "status": "PASS",
+      "detail": "Silver input=200; Gold input=200"
+    },
+    {
+      "check": "coinbase_ticker.quality",
+      "status": "FAIL",
+      "detail": "Quality status: FAIL"
+    },
+    {
+      "check": "coinbase_ticker.freshness",
+      "status": "FAIL",
+      "detail": "Freshness 20 minutes; allowed maximum 5"
+    },
+    {
+      "check": "coinbase_ticker.bronze_to_silver",
+      "status": "FAIL",
+      "detail": "Bronze=1000; Silver=900"
+    },
+    {
+      "check": "coinbase_ticker.silver_to_gold",
+      "status": "FAIL",
+      "detail": "Silver input=900; Gold input=850"
+    }
+  ],
+  "alerts": [
+    {
+      "severity": "CRITICAL",
+      "check": "baserow_orders.freshness",
+      "message": "Freshness 1500 minutes; allowed maximum 1440"
+    },
+    {
+      "severity": "CRITICAL",
+      "check": "coinbase_ticker.quality",
+      "message": "Quality status: FAIL"
+    },
+    {
+      "severity": "CRITICAL",
+      "check": "coinbase_ticker.freshness",
+      "message": "Freshness 20 minutes; allowed maximum 5"
+    },
+    {
+      "severity": "CRITICAL",
+      "check": "coinbase_ticker.bronze_to_silver",
+      "message": "Bronze=1000; Silver=900"
+    },
+    {
+      "severity": "CRITICAL",
+      "check": "coinbase_ticker.silver_to_gold",
+      "message": "Silver input=900; Gold input=850"
+    }
+  ],
+  "alert_count": 5
+}

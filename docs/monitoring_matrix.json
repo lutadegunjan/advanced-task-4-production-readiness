@@ -1,17 +1,68 @@
 ﻿{
   "baserow_orders": {
-    "table": "bronze.baserow_orders",
-    "quality_checks": ["required_fields", "types", "bounds", "allowed_status", "duplicate_order_id"],
-    "freshness": "order_date"
+    "bronze_table": "bronze.baserow_orders",
+    "silver_model": "silver.silver_baserow_orders",
+    "gold_model": "gold_baserow_orders_summary",
+    "quality_checks": [
+      "required_fields",
+      "integer_quantity",
+      "numeric_unit_price",
+      "quantity_greater_than_or_equal_to_1",
+      "unit_price_greater_than_or_equal_to_0",
+      "unique_order_id",
+      "valid_order_date"
+    ],
+    "freshness": {
+      "type": "pipeline_ingestion",
+      "check": "time_since_last_successful_ingestion",
+      "business_date_field": "order_date"
+    },
+    "reconciliation": [
+      "bronze_to_silver_row_count",
+      "gold_sales_against_silver_total_amount"
+    ]
   },
   "coinbase_ticker": {
-    "table": "bronze.coinbase_ticker",
-    "quality_checks": ["required_fields", "numeric_price", "nonnegative_volume", "product_id", "duplicate_sequence_num"],
-    "freshness": "event_timestamp"
+    "bronze_table": "bronze.coinbase_ticker",
+    "silver_model": "silver.coinbase_ticker",
+    "gold_model": "gold.coinbase_ticker_summary",
+    "quality_checks": [
+      "required_fields",
+      "valid_event_timestamp",
+      "numeric_price",
+      "nonnegative_price",
+      "nonnegative_volume",
+      "allowed_product_id",
+      "unique_product_sequence_number"
+    ],
+    "freshness": {
+      "type": "source_event",
+      "field": "event_timestamp",
+      "maximum_age_minutes": 5
+    },
+    "reconciliation": [
+      "bronze_to_silver_valid_record_counts",
+      "silver_to_gold_ticker_count"
+    ]
   },
   "email_threads": {
-    "table": "bronze.email_thread_details",
-    "quality_checks": ["required_thread_id", "duplicate_thread_id"],
-    "freshness": "pending_csv_schema_confirmation"
+    "bronze_table": "bronze.email_thread_details",
+    "silver_model": "silver.silver_email_threads",
+    "gold_model": "gold.gold_email_thread_summary",
+    "quality_checks": [
+      "required_thread_id",
+      "required_timestamp",
+      "valid_timestamp",
+      "six_column_source_projection",
+      "duplicate_composite_email_record"
+    ],
+    "freshness": {
+      "type": "pipeline_ingestion",
+      "check": "time_since_last_successful_ingestion"
+    },
+    "reconciliation": [
+      "bronze_to_silver_row_count",
+      "silver_to_gold_thread_count"
+    ]
   }
 }

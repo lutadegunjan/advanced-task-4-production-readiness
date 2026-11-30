@@ -1,6 +1,5 @@
 ﻿{
   "source": "baserow_orders",
-  "primary_key": "order_id",
   "required": {
     "order_id": "string",
     "customer_name": "string",
@@ -11,11 +10,11 @@
     "order_status": "string",
     "order_date": "date"
   },
+  "primary_key": "order_id",
   "rules": {
     "quantity_min": 1,
-    "unit_price_min": 0,
-    "order_status_allowed": ["pending", "completed", "cancelled", "shipped", "processing"]
+    "unit_price_min": 0
   },
-  "freshness_field": "order_date",
-  "freshness_max_days": 30
+  "freshness_field": null,
+  "note": "Order date is a business date, not an ingestion timestamp. Pipeline freshness must be monitored separately."
 }

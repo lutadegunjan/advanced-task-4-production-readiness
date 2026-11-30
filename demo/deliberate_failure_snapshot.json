@@ -1,0 +1,28 @@
+﻿{
+  "sources": {
+    "email_threads": {
+      "quality_status": "PASS",
+      "freshness_minutes": 15,
+      "freshness_limit_minutes": 1440,
+      "bronze_count": 21684,
+      "silver_count": 21684,
+      "gold_input_count": 21684
+    },
+    "baserow_orders": {
+      "quality_status": "PASS",
+      "freshness_minutes": 1500,
+      "freshness_limit_minutes": 1440,
+      "bronze_count": 200,
+      "silver_count": 200,
+      "gold_input_count": 200
+    },
+    "coinbase_ticker": {
+      "quality_status": "FAIL",
+      "freshness_minutes": 20,
+      "freshness_limit_minutes": 5,
+      "bronze_count": 1000,
+      "silver_count": 900,
+      "gold_input_count": 850
+    }
+  }
+}

@@ -1,13 +1,16 @@
 ﻿{
   "source": "email_threads",
-  "primary_key": "thread_id",
   "required": {
-    "thread_id": "string"
+    "thread_id": "string",
+    "subject": "string",
+    "timestamp": "timestamp",
+    "from": "string",
+    "to": "string",
+    "body": "string"
   },
-  "rules": {
-    "allow_extra_fields": true
-  },
+  "allow_empty_fields": ["subject", "body"],
+  "dedupe_fields": ["thread_id", "timestamp", "from", "to", "subject", "body"],
+  "rules": {},
   "freshness_field": null,
-  "freshness_max_days": 36500,
-  "note": "Initial structural contract. Extend required fields after inspecting the original 37-column CSV header."
+  "note": "Validates the six-column source projection used by the email ingestion DAG. thread_id is a grouping key, not a unique email-record key."
 }

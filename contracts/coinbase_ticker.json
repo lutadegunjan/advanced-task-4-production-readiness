@@ -1,13 +1,13 @@
 ﻿{
   "source": "coinbase_ticker",
-  "primary_key": "sequence_num",
   "required": {
     "product_id": "string",
-    "event_timestamp": "string",
+    "event_timestamp": "timestamp",
     "sequence_num": "string",
     "price": "number",
     "volume_24_h": "number"
   },
+  "primary_key_fields": ["product_id", "sequence_num"],
   "rules": {
     "product_id_allowed": ["BTC-USD"],
     "price_min": 0,

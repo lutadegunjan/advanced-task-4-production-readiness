@@ -1,4 +1,11 @@
 ﻿__pycache__/
-*.pyc
+*.py[cod]
 .venv/
 .env
+quarantine/*.json
+reports/*.json
+logs/*.log
+**/quarantine/*.json
+**/reports/*.json
+**/logs/*.log
+!reports/deliberate_failure_monitoring.json

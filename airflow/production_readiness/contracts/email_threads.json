@@ -1,0 +1,16 @@
+﻿{
+  "source": "email_threads",
+  "required": {
+    "thread_id": "string",
+    "subject": "string",
+    "timestamp": "timestamp",
+    "from": "string",
+    "to": "string",
+    "body": "string"
+  },
+  "allow_empty_fields": ["subject", "body"],
+  "dedupe_fields": ["thread_id", "timestamp", "from", "to", "subject", "body"],
+  "rules": {},
+  "freshness_field": null,
+  "note": "Validates the six-column source projection used by the email ingestion DAG. thread_id is a grouping key, not a unique email-record key."
+}
